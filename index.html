@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Email Verification</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+      .error {
+        color: red;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Please verify your email address</h1>
+
+    <form id="emailForm">
+      <label>Email Address:</label>
+      <input type="text" id="email" /> * <br /><br />
+
+      <label>Confirm Email Address:</label>
+      <input type="text" id="confirmEmail" /> * <br /><br />
+
+      <button id="confirmBtn">Confirm</button>
+    </form>
+
+    <script>
+      $(document).ready(function () {
+        $("#confirmBtn").click(function (event) {
+          event.preventDefault();
+
+          let email = $("#email").val().trim();
+          let confirmEmail = $("#confirmEmail").val().trim();
+
+          $(".error").remove();
+
+          let valid = true;
+
+          if (email === "") {
+            $("#email").after(
+              "<span class='error'>This field is required.</span>"
+            );
+            valid = false;
+          }
+
+          if (confirmEmail === "") {
+            $("#confirmEmail").after(
+              "<span class='error'>This field is required.</span>"
+            );
+            valid = false;
+          }
+
+          if (valid) {
+            if (email !== confirmEmail) {
+              $("#confirmEmail").after(
+                "<span class='error'>The email addresses must match.</span>"
+              );
+            } else {
+              alert("Email confirmation successful");
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
